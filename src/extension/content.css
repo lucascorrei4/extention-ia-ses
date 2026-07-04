@@ -1,0 +1,80 @@
+/* Shadow DOM Isolation Stylesheet */
+
+#ia-ses-sidebar-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 30vw;
+  min-width: 380px;
+  max-width: 600px;
+  height: 100vh;
+  background: #08090d;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s ease-in-out;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  z-index: 2147483647;
+}
+
+#ia-ses-sidebar-container.hidden {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+#ia-ses-sidebar-container.visible {
+  transform: translateX(0);
+  pointer-events: all;
+}
+
+#ia-ses-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #08090d;
+  color-scheme: dark;
+}
+
+#ia-ses-trigger-bubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4), 
+              0 0 0 1px rgba(255, 255, 255, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  z-index: 2147483646;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.3s ease;
+  animation: float-bubble 4s infinite alternate ease-in-out;
+}
+
+#ia-ses-trigger-bubble:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6), 
+              0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+#ia-ses-trigger-bubble svg {
+  transition: transform 0.3s ease;
+}
+
+#ia-ses-trigger-bubble:hover svg {
+  transform: scale(1.05);
+}
+
+@keyframes float-bubble {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}

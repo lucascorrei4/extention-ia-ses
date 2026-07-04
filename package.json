@@ -1,0 +1,26 @@
+{
+  "name": "extention-ia-ses",
+  "version": "1.0.0",
+  "description": "Chrome Extension com interface IA e overlay auxiliar para SES",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build:web": "next build",
+    "build:extension": "node scripts/build-extension.js",
+    "build": "npm run build:web && npm run build:extension"
+  },
+  "dependencies": {
+    "next": "^14.2.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.395.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.14.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}
