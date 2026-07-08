@@ -8,6 +8,9 @@ out/
 # Extension compiled build directory
 dist/
 
+# Release ZIP packages
+release/
+
 # Environmental variables (secrets/webhooks)
 .env
 .env.local

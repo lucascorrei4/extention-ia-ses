@@ -60,7 +60,7 @@ export default function Home() {
 
   // Active Tab Info
   const [activeTabInfo, setActiveTabInfo] = useState<{ url: string; title: string }>({
-    url: 'sei.go.gov.br',
+    url: 'https://sei.go.gov.br',
     title: 'SEI - Processo'
   });
 
